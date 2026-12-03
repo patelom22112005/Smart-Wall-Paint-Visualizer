@@ -143,7 +143,7 @@ export class Visualizer implements OnInit {
     const imageData = canvas.toDataURL('image/jpeg', 0.7);
     const user = JSON.parse(localStorage.getItem('currentUser') || '{"email":"guest@smartpaint.com"}');
 
-    this.http.post('http://localhost:5000/api/projects', {
+    this.http.post('https://smart-wall-paint-visualizer-iy84.onrender.com/api/projects', {
       userEmail: user.email,
       paintedImage: imageData,
       selectedColor: this.selectedColor,

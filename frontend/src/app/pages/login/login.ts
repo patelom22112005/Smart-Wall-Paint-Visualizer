@@ -23,7 +23,7 @@ export class Login {
       return;
     }
 
-    this.http.post<any>('http://localhost:5000/api/auth/login', {
+    this.http.post<any>('https://smart-wall-paint-visualizer-iy84.onrender.com/api/auth/login', {
       email: this.email,
       password: this.password
     }).subscribe({

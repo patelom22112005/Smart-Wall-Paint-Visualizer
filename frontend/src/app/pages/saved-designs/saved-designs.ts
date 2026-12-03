@@ -17,7 +17,7 @@ export class SavedDesigns implements OnInit {
   ngOnInit(): void {
     if (typeof window !== 'undefined') {
       const user = JSON.parse(localStorage.getItem('currentUser') || '{"email":"guest@smartpaint.com"}');
-      this.http.get<any[]>(`http://localhost:5000/api/projects/${user.email}`).subscribe({
+      this.http.get<any[]>(`https://smart-wall-paint-visualizer-iy84.onrender.com/api/projects/${user.email}`).subscribe({
         next: (data) => {
           this.designs = data.map(d => ({
             id: d._id,
@@ -33,7 +33,7 @@ export class SavedDesigns implements OnInit {
 
   deleteDesign(index: number): void {
     const item = this.designs[index];
-    this.http.delete(`http://localhost:5000/api/projects/${item.id}`).subscribe(() => {
+    this.http.delete(`https://smart-wall-paint-visualizer-iy84.onrender.com/api/projects/${item.id}`).subscribe(() => {
       this.designs.splice(index, 1);
       this.cdr.detectChanges();
     });
