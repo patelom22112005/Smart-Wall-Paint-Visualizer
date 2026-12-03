@@ -1,0 +1,157 @@
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:host {
+  display: block;
+  font-family: Arial, sans-serif;
+  color: #26352d;
+}
+
+.navbar {
+  height: 75px;
+  padding: 0 7%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: white;
+}
+
+.logo {
+  font-size: 27px;
+  font-weight: bold;
+  color: #28734e;
+}
+
+nav {
+  display: flex;
+  gap: 30px;
+}
+
+nav a {
+  text-decoration: none;
+  color: #444;
+  font-size: 15px;
+}
+
+.login-btn {
+  padding: 11px 27px;
+  border: 1px solid #28734e;
+  background: white;
+  color: #28734e;
+  border-radius: 7px;
+  cursor: pointer;
+}
+
+.hero {
+  min-height: 540px;
+  padding: 65px 7%;
+  display: flex;
+  align-items: center;
+  gap: 45px;
+  background: #f2f6f0;
+}
+
+.hero-content {
+  flex: 1;
+}
+
+.tagline {
+  color: #28734e;
+  font-weight: bold;
+  letter-spacing: 2px;
+  margin-bottom: 20px;
+}
+
+h1 {
+  font-size: 48px;
+  line-height: 1.2;
+  margin-bottom: 20px;
+}
+
+.description {
+  color: #666;
+  font-size: 17px;
+  line-height: 1.8;
+  margin-bottom: 25px;
+}
+
+.start-btn {
+  background: #28734e;
+  color: white;
+  padding: 15px 28px;
+  border: none;
+  border-radius: 7px;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.note {
+  margin-top: 20px;
+  color: #777;
+}
+
+.hero-image {
+  flex: 1;
+}
+
+.hero-image img {
+  width: 100%;
+  height: 370px;
+  object-fit: cover;
+  border-radius: 18px;
+}
+
+.features {
+  padding: 55px 7%;
+  text-align: center;
+}
+
+.features h2 {
+  font-size: 30px;
+  margin-bottom: 30px;
+}
+
+.feature-list {
+  display: flex;
+  gap: 20px;
+}
+
+.feature-card {
+  flex: 1;
+  padding: 28px;
+  border: 1px solid #e5e5e5;
+  border-radius: 12px;
+}
+
+.feature-card h3 {
+  margin-bottom: 12px;
+}
+
+.feature-card p {
+  color: #666;
+}
+
+footer {
+  padding: 25px;
+  text-align: center;
+  background: #26352d;
+  color: white;
+}
+
+@media (max-width: 700px) {
+  .hero {
+    flex-direction: column;
+  }
+
+  h1 {
+    font-size: 35px;
+  }
+
+  .feature-list {
+    flex-direction: column;
+  }
+}

@@ -1,0 +1,31 @@
+<div class="saved-page">
+  <div class="header-bar">
+    <h2>My Saved Designs</h2>
+    <div class="top-actions">
+      <a routerLink="/upload" class="btn-new">+ Create New Design</a>
+      <a routerLink="/" class="btn-home">← Home</a>
+    </div>
+  </div>
+
+  <div *ngIf="designs.length === 0" class="empty-state">
+    <p>Tame haju koi design save nathi kari.</p>
+    <a routerLink="/upload" class="btn-new">Start Painting Now</a>
+  </div>
+
+  <div class="designs-grid" *ngIf="designs.length > 0">
+    <div *ngFor="let item of designs; let i = index" class="design-card">
+      <img [src]="item.image" alt="Saved Room Design" />
+      <div class="card-body">
+        <div class="color-tag">
+          <span class="dot" [style.background-color]="item.color"></span>
+          <span>Shade: {{ item.color }}</span>
+        </div>
+        <small>Saved on: {{ item.date }}</small>
+        <div class="card-actions">
+          <button class="btn-dl" (click)="downloadDesign(item.image, i)">Download</button>
+          <button class="btn-del" (click)="deleteDesign(i)">Delete</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

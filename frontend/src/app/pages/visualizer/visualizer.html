@@ -1,0 +1,63 @@
+<div class="visualizer-wrapper">
+  <div class="canvas-area">
+    <div class="instruction-banner" *ngIf="!isPolygonClosed">
+      <strong>Step 1:</strong> Photo ma wall na corners par click karo (kam se kam 3 points), pachi <b>"Apply Paint"</b> dabavo.
+    </div>
+    <div class="instruction-banner success" *ngIf="isPolygonClosed">
+      <strong>Step 2:</strong> Right side mathi colour badlo, opacity set karo, athva Before/After check karo!
+    </div>
+
+    <div class="canvas-box">
+      <canvas #paintCanvas (click)="onCanvasClick($event)"></canvas>
+    </div>
+
+    <div class="canvas-controls">
+      <button class="btn-action" *ngIf="!isPolygonClosed" (click)="completeSelection()" [disabled]="points.length < 3">
+        ✓ Apply Paint ({{ points.length }} points)
+      </button>
+      <button class="btn-secondary" (click)="resetSelection()">↺ Reset Wall</button>
+      <button class="btn-toggle" *ngIf="isPolygonClosed"
+              (mousedown)="showOriginal = true; drawCanvas()"
+              (mouseup)="showOriginal = false; drawCanvas()"
+              (mouseleave)="showOriginal = false; drawCanvas()">
+        👁 Hold for Before (Original)
+      </button>
+    </div>
+  </div>
+
+  <div class="tools-panel">
+    <h3>Paint Colours</h3>
+    <div class="color-grid">
+      <div *ngFor="let c of paintColors"
+           class="color-swatch"
+           [class.active]="selectedColor === c.hex"
+           (click)="selectColor(c.hex)">
+        <div class="circle" [style.background-color]="c.hex"></div>
+        <span>{{ c.name }}</span>
+      </div>
+    </div>
+
+    <div class="custom-color">
+      <label>Custom Shade:</label>
+      <input type="color" [(ngModel)]="selectedColor" (input)="drawCanvas()">
+    </div>
+
+    <div class="slider-group">
+      <label>Paint Opacity / Finish: {{ (opacity * 100) | number:'1.0-0' }}%</label>
+      <input type="range" min="0.2" max="0.95" step="0.05" [(ngModel)]="opacity" (input)="drawCanvas()">
+    </div>
+
+    <hr>
+
+    <div class="save-actions">
+      <button class="btn-download" (click)="saveDesign()" [disabled]="!isPolygonClosed">
+        💾 Save to My Designs
+      </button>
+      <button class="btn-download" (click)="downloadImage()" [disabled]="!isPolygonClosed">
+        ⬇ Download Image
+      </button>
+      <button class="btn-back" routerLink="/saved-designs">View Saved Designs</button>
+      <button class="btn-back" routerLink="/upload">← Upload New Photo</button>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,37 @@
+<div class="upload-page">
+  <div class="upload-container">
+    <h2>Upload Room Photo</h2>
+    <p class="subtitle">Choose a clear photo of your room wall to preview paint colours</p>
+
+    <div class="drop-box" (click)="fileInput.click()">
+      <input
+        #fileInput
+        type="file"
+        accept="image/png, image/jpeg, image/jpg"
+        (change)="onFileSelected($event)"
+        hidden
+      />
+      <div class="upload-prompt">
+        <span class="icon">📷</span>
+        <p><strong>Click to browse</strong> or upload a room image</p>
+        <small>Supported formats: JPG, JPEG, PNG</small>
+      </div>
+    </div>
+
+    <p class="error-text" *ngIf="errorMessage">{{ errorMessage }}</p>
+
+    <div class="preview-section" *ngIf="previewUrl">
+      <h3>Image Preview</h3>
+      <img [src]="previewUrl" alt="Room Preview" class="preview-img" />
+
+      <div class="button-group">
+        <button type="button" class="btn-remove" (click)="removeImage()">
+          Remove Image
+        </button>
+        <button type="button" class="btn-continue" (click)="continueToSelection()">
+          Continue to Wall Selection →
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

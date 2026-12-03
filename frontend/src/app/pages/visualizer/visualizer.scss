@@ -1,0 +1,163 @@
+.visualizer-wrapper {
+  display: flex;
+  min-height: 100vh;
+  background-color: #f4f6f3;
+  font-family: sans-serif;
+
+  @media (max-width: 900px) {
+    flex-direction: column;
+  }
+}
+
+.canvas-area {
+  flex: 1;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.instruction-banner {
+  background: #fff3cd;
+  color: #856404;
+  padding: 10px 18px;
+  border-radius: 8px;
+  margin-bottom: 14px;
+  font-size: 14px;
+
+  &.success {
+    background: #d4edda;
+    color: #155724;
+  }
+}
+
+.canvas-box {
+  background: #222;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.15);
+  max-width: 100%;
+
+  canvas {
+    display: block;
+    max-width: 100%;
+    max-height: 72vh;
+    cursor: crosshair;
+  }
+}
+
+.canvas-controls {
+  display: flex;
+  gap: 12px;
+  margin-top: 16px;
+  flex-wrap: wrap;
+
+  button {
+    padding: 10px 18px;
+    border: none;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .btn-action {
+    background: #1f6e43;
+    color: white;
+    &:disabled { background: #9db8a9; cursor: not-allowed; }
+  }
+
+  .btn-secondary { background: #e2e8f0; color: #333; }
+  .btn-toggle { background: #2563eb; color: white; }
+}
+
+.tools-panel {
+  width: 320px;
+  background: white;
+  padding: 24px;
+  box-shadow: -2px 0 15px rgba(0, 0, 0, 0.06);
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+
+  @media (max-width: 900px) {
+    width: 100%;
+  }
+
+  h3 {
+    margin: 0;
+    color: #1f6e43;
+  }
+}
+
+.color-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.color-swatch {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px;
+  border: 2px solid #eee;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 13px;
+
+  &.active {
+    border-color: #1f6e43;
+    background: #f0f9f4;
+    font-weight: 600;
+  }
+
+  .circle {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    flex-shrink: 0;
+    border: 1px solid rgba(0,0,0,0.1);
+  }
+}
+
+.custom-color, .slider-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #444;
+
+  input[type="color"] {
+    width: 100%;
+    height: 40px;
+    border: none;
+    cursor: pointer;
+  }
+}
+
+.save-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+
+  button {
+    padding: 12px;
+    border-radius: 8px;
+    font-weight: 600;
+    border: none;
+    cursor: pointer;
+  }
+
+  .btn-download {
+    background: #1f6e43;
+    color: white;
+    &:disabled { background: #a5c4b3; cursor: not-allowed; }
+  }
+
+  .btn-back {
+    background: #f1f5f9;
+    color: #333;
+  }
+}

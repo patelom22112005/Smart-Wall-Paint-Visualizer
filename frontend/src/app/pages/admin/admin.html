@@ -1,0 +1,65 @@
+<div class="admin-page">
+  <div class="admin-header">
+    <h2>Admin Dashboard — SmartPaint.</h2>
+    <a routerLink="/" class="btn-home">← Back to Home</a>
+  </div>
+
+  <!-- KPI Cards (PRD Requirements) -->
+  <div class="kpi-grid">
+    <div class="kpi-card">
+      <span>Total Paint Shades</span>
+      <h3>{{ shades.length }}</h3>
+    </div>
+    <div class="kpi-card">
+      <span>Saved Room Designs</span>
+      <h3>{{ totalSavedDesigns }}</h3>
+    </div>
+    <div class="kpi-card">
+      <span>Active Users</span>
+      <h3>12</h3>
+    </div>
+  </div>
+
+  <!-- Add New Shade Form -->
+  <div class="card-box">
+    <h3>Add New Paint Shade</h3>
+    <div class="add-form">
+      <input type="text" [(ngModel)]="newName" placeholder="Shade Name (e.g. Sky Blue)" />
+      <input type="color" [(ngModel)]="newHex" />
+      <input type="text" [(ngModel)]="newBrand" placeholder="Brand" />
+      <select [(ngModel)]="newFinish">
+        <option value="Matte">Matte</option>
+        <option value="Glossy">Glossy</option>
+        <option value="Silk">Silk</option>
+      </select>
+      <button (click)="addShade()">+ Add Shade</button>
+    </div>
+  </div>
+
+  <!-- Manage Shades Table -->
+  <div class="card-box">
+    <h3>Manage Paint Catalogue</h3>
+    <table>
+      <thead>
+        <tr>
+          <th>Preview</th>
+          <th>Shade Name</th>
+          <th>HEX Code</th>
+          <th>Brand</th>
+          <th>Finish</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let s of shades; let i = index">
+          <td><span class="swatch" [style.background-color]="s.hex"></span></td>
+          <td>{{ s.name }}</td>
+          <td>{{ s.hex }}</td>
+          <td>{{ s.brand }}</td>
+          <td>{{ s.finish }}</td>
+          <td><button class="btn-del" (click)="removeShade(i)">Delete</button></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
